@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_3bc822b3fac02445b1c9b195e3e7ca61 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="
+    position: fixed; bottom: 30px; left: 30px; z-index: 9999;
+    background: white; padding: 10px 14px; border: 1px solid #888;
+    border-radius: 6px; font-size: 13px; line-height: 1.6;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+    <b>座標源</b><br>
+    <span style="color:#1f77b4;">●</span> OD（オープンデータ）<br>
+    <span style="color:#ff7f0e;">●</span> GSI（国土地理院）<br>
+    <span style="color:#9467bd;">●</span> CSIS（東大）<br>
+    <span style="color:#2ca02c;">●</span> GM（Google Maps）<br>
+    <hr style="margin:4px 0;">
+    破線 = 同一地点の座標間距離（m）
+</div>
+    
+            <div class="folium-map" id="map_3bc822b3fac02445b1c9b195e3e7ca61" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_3bc822b3fac02445b1c9b195e3e7ca61 = L.map(
+                "map_3bc822b3fac02445b1c9b195e3e7ca61",
+                {
+                    center: [38.379926743733705, 140.27662102017038],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 18,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_2d48e8cc0f6ae8f268127284904f878c = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_2d48e8cc0f6ae8f268127284904f878c.addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var tile_layer_b6a5df8933ee3fd7bb0243f303ee818e = L.tileLayer(
+                "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u56fd\u571f\u5730\u7406\u9662",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_b6a5df8933ee3fd7bb0243f303ee818e.addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var circle_marker_2f1ff10fd0e9dac6d889670f95c5be2f = L.circleMarker(
+                [38.381476, 140.27603],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_658acde3f57db54ce3e17938a73a985e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d7b3d16ecf97826a5df3ce5b9e64b8e0 = $(`<div id="html_d7b3d16ecf97826a5df3ce5b9e64b8e0" style="width: 100.0%; height: 100.0%;"><b>寒河江市役所</b><br>山形県寒河江市中央１－９－４５<br><b>OD（オープンデータ）</b><br>38.381476, 140.276030</div>`)[0];
+                popup_658acde3f57db54ce3e17938a73a985e.setContent(html_d7b3d16ecf97826a5df3ce5b9e64b8e0);
+            
+        
+
+        circle_marker_2f1ff10fd0e9dac6d889670f95c5be2f.bindPopup(popup_658acde3f57db54ce3e17938a73a985e)
+        ;
+
+        
+    
+    
+            circle_marker_2f1ff10fd0e9dac6d889670f95c5be2f.bindTooltip(
+                `<div>
+                     OD: 寒河江市役所
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_95460f9bac06eb98e4370cc4d1d1c770 = L.circleMarker(
+                [38.38047, 140.276428],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_b1f8e53205d342302b025840ba5bc95d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_31fd1f9e1f386a79bcf304b2555d5e0f = $(`<div id="html_31fd1f9e1f386a79bcf304b2555d5e0f" style="width: 100.0%; height: 100.0%;"><b>寒河江市役所</b><br>山形県寒河江市中央１－９－４５<br><b>GSI（国土地理院）</b><br>38.380470, 140.276428</div>`)[0];
+                popup_b1f8e53205d342302b025840ba5bc95d.setContent(html_31fd1f9e1f386a79bcf304b2555d5e0f);
+            
+        
+
+        circle_marker_95460f9bac06eb98e4370cc4d1d1c770.bindPopup(popup_b1f8e53205d342302b025840ba5bc95d)
+        ;
+
+        
+    
+    
+            circle_marker_95460f9bac06eb98e4370cc4d1d1c770.bindTooltip(
+                `<div>
+                     GSI: 寒河江市役所
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_26b62fd5e221dccef0f82d5d8fef655e = L.circleMarker(
+                [38.38047, 140.276428],
+                {"bubblingMouseEvents": true, "color": "#9467bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9467bd", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_ca6f55d655b0e96e5538fef963836b95 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e785673d7b06ad2b96e31b1d2a3a0895 = $(`<div id="html_e785673d7b06ad2b96e31b1d2a3a0895" style="width: 100.0%; height: 100.0%;"><b>寒河江市役所</b><br>山形県寒河江市中央１－９－４５<br><b>CSIS（東大空間情報科学研究センター）</b><br>38.380470, 140.276428</div>`)[0];
+                popup_ca6f55d655b0e96e5538fef963836b95.setContent(html_e785673d7b06ad2b96e31b1d2a3a0895);
+            
+        
+
+        circle_marker_26b62fd5e221dccef0f82d5d8fef655e.bindPopup(popup_ca6f55d655b0e96e5538fef963836b95)
+        ;
+
+        
+    
+    
+            circle_marker_26b62fd5e221dccef0f82d5d8fef655e.bindTooltip(
+                `<div>
+                     CSIS: 寒河江市役所
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6bc575c03fc49d8dd9789b3766e895a = L.circleMarker(
+                [38.380997450900395, 140.27651704758546],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_9f6cf7f39e1b0ebec5cbcaeb3a84ac03 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_67399e6c32f997819a4a54023f89d713 = $(`<div id="html_67399e6c32f997819a4a54023f89d713" style="width: 100.0%; height: 100.0%;"><b>寒河江市役所</b><br>山形県寒河江市中央１－９－４５<br><b>GM（Google Maps）</b><br>38.380997, 140.276517</div>`)[0];
+                popup_9f6cf7f39e1b0ebec5cbcaeb3a84ac03.setContent(html_67399e6c32f997819a4a54023f89d713);
+            
+        
+
+        circle_marker_d6bc575c03fc49d8dd9789b3766e895a.bindPopup(popup_9f6cf7f39e1b0ebec5cbcaeb3a84ac03)
+        ;
+
+        
+    
+    
+            circle_marker_d6bc575c03fc49d8dd9789b3766e895a.bindTooltip(
+                `<div>
+                     GM: 寒河江市役所
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_602f78d2de18aa06b6b0f8c2afdf2a1b = L.polyline(
+                [[38.381476, 140.27603], [38.38047, 140.276428]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_602f78d2de18aa06b6b0f8c2afdf2a1b.bindTooltip(
+                `<div>
+                     117.0 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0ccc8b04275a2b50687a6855a09b3daa = L.marker(
+                [38.380973, 140.276229],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_277c2383041e810002de4963d7e6fa82 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e117.0 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_0ccc8b04275a2b50687a6855a09b3daa.setIcon(div_icon_277c2383041e810002de4963d7e6fa82);
+            
+    
+            var poly_line_5a328bfb3e0020c2f2813c0b90d90fc4 = L.polyline(
+                [[38.381476, 140.27603], [38.38047, 140.276428]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_5a328bfb3e0020c2f2813c0b90d90fc4.bindTooltip(
+                `<div>
+                     117.0 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_060679e03c2fde0737d75dba0a84e3cf = L.marker(
+                [38.380973, 140.276229],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_e13d5eaee7b3fc81f4bcb450d76ec74a = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e117.0 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_060679e03c2fde0737d75dba0a84e3cf.setIcon(div_icon_e13d5eaee7b3fc81f4bcb450d76ec74a);
+            
+    
+            var poly_line_65183ffa80fa31c06544c0d8d5f84a67 = L.polyline(
+                [[38.381476, 140.27603], [38.380997450900395, 140.27651704758546]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_65183ffa80fa31c06544c0d8d5f84a67.bindTooltip(
+                `<div>
+                     68.1 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e7979424f81234dbe6f6c1b208d3c6f7 = L.marker(
+                [38.381236725450194, 140.27627352379272],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_366d2044d307159ac4b91caa185c79ed = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e68.1 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_e7979424f81234dbe6f6c1b208d3c6f7.setIcon(div_icon_366d2044d307159ac4b91caa185c79ed);
+            
+    
+            var poly_line_8e288dee3bd48e596d46548c7c391c5a = L.polyline(
+                [[38.38047, 140.276428], [38.38047, 140.276428]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_8e288dee3bd48e596d46548c7c391c5a.bindTooltip(
+                `<div>
+                     0.0 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_16700a890476ff05d36a27662243cef6 = L.marker(
+                [38.38047, 140.276428],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_ad9d67f11d6b6707ba9c12bbfa2b05a0 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e0.0 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_16700a890476ff05d36a27662243cef6.setIcon(div_icon_ad9d67f11d6b6707ba9c12bbfa2b05a0);
+            
+    
+            var poly_line_db07c053f0befa5268b4201cd2956caa = L.polyline(
+                [[38.38047, 140.276428], [38.380997450900395, 140.27651704758546]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_db07c053f0befa5268b4201cd2956caa.bindTooltip(
+                `<div>
+                     59.1 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_833c0496cc79ba198f3588659e39a9f2 = L.marker(
+                [38.3807337254502, 140.27647252379273],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_1886944904d751c55719d7bfa09da999 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e59.1 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_833c0496cc79ba198f3588659e39a9f2.setIcon(div_icon_1886944904d751c55719d7bfa09da999);
+            
+    
+            var poly_line_37045c2d1aec9d8a4f035ac84261f12a = L.polyline(
+                [[38.38047, 140.276428], [38.380997450900395, 140.27651704758546]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_37045c2d1aec9d8a4f035ac84261f12a.bindTooltip(
+                `<div>
+                     59.1 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fa349249eb4e49a93c363b0c9f26eb55 = L.marker(
+                [38.3807337254502, 140.27647252379273],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_b26e46534a76180a639462f6c86b7b4d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e59.1 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_fa349249eb4e49a93c363b0c9f26eb55.setIcon(div_icon_b26e46534a76180a639462f6c86b7b4d);
+            
+    
+            var circle_marker_7cdcc7d1474d3cc3b68c629b764ae43d = L.circleMarker(
+                [38.383038, 140.27729],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_55c462590fae934d8507de938689c75f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7111288df1dcc0a9dc1a911f7017ed8e = $(`<div id="html_7111288df1dcc0a9dc1a911f7017ed8e" style="width: 100.0%; height: 100.0%;"><b>寒河江市総合福祉保健センター（ハートフルセンター）</b><br>山形県寒河江市中央２－２－１<br><b>OD（オープンデータ）</b><br>38.383038, 140.277290</div>`)[0];
+                popup_55c462590fae934d8507de938689c75f.setContent(html_7111288df1dcc0a9dc1a911f7017ed8e);
+            
+        
+
+        circle_marker_7cdcc7d1474d3cc3b68c629b764ae43d.bindPopup(popup_55c462590fae934d8507de938689c75f)
+        ;
+
+        
+    
+    
+            circle_marker_7cdcc7d1474d3cc3b68c629b764ae43d.bindTooltip(
+                `<div>
+                     OD: 寒河江市総合福祉保健センター（ハートフルセンター）
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_40ef4090dc4415b409f5d3832166273e = L.circleMarker(
+                [38.382477, 140.277649],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_3807ed52bde76f549155094b1092c7e0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3e5130608fa0606fef9d4d921259b56e = $(`<div id="html_3e5130608fa0606fef9d4d921259b56e" style="width: 100.0%; height: 100.0%;"><b>寒河江市総合福祉保健センター（ハートフルセンター）</b><br>山形県寒河江市中央２－２－１<br><b>GSI（国土地理院）</b><br>38.382477, 140.277649</div>`)[0];
+                popup_3807ed52bde76f549155094b1092c7e0.setContent(html_3e5130608fa0606fef9d4d921259b56e);
+            
+        
+
+        circle_marker_40ef4090dc4415b409f5d3832166273e.bindPopup(popup_3807ed52bde76f549155094b1092c7e0)
+        ;
+
+        
+    
+    
+            circle_marker_40ef4090dc4415b409f5d3832166273e.bindTooltip(
+                `<div>
+                     GSI: 寒河江市総合福祉保健センター（ハートフルセンター）
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d951ab4c0d02a49e3305f3b3a45e5985 = L.circleMarker(
+                [38.382477, 140.277649],
+                {"bubblingMouseEvents": true, "color": "#9467bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9467bd", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_562de4a513d16410bbab7efab2259ef6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d9644c378bed2be792019f3c846eca4b = $(`<div id="html_d9644c378bed2be792019f3c846eca4b" style="width: 100.0%; height: 100.0%;"><b>寒河江市総合福祉保健センター（ハートフルセンター）</b><br>山形県寒河江市中央２－２－１<br><b>CSIS（東大空間情報科学研究センター）</b><br>38.382477, 140.277649</div>`)[0];
+                popup_562de4a513d16410bbab7efab2259ef6.setContent(html_d9644c378bed2be792019f3c846eca4b);
+            
+        
+
+        circle_marker_d951ab4c0d02a49e3305f3b3a45e5985.bindPopup(popup_562de4a513d16410bbab7efab2259ef6)
+        ;
+
+        
+    
+    
+            circle_marker_d951ab4c0d02a49e3305f3b3a45e5985.bindTooltip(
+                `<div>
+                     CSIS: 寒河江市総合福祉保健センター（ハートフルセンター）
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a358223f483b3a99f3a8aba312872a6f = L.circleMarker(
+                [38.382855956539224, 140.2772648431558],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_394db3d7a229e9b5c9396dc40e4662c5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_90c078f728cb8391eb848760af4f95e0 = $(`<div id="html_90c078f728cb8391eb848760af4f95e0" style="width: 100.0%; height: 100.0%;"><b>寒河江市総合福祉保健センター（ハートフルセンター）</b><br>山形県寒河江市中央２－２－１<br><b>GM（Google Maps）</b><br>38.382856, 140.277265</div>`)[0];
+                popup_394db3d7a229e9b5c9396dc40e4662c5.setContent(html_90c078f728cb8391eb848760af4f95e0);
+            
+        
+
+        circle_marker_a358223f483b3a99f3a8aba312872a6f.bindPopup(popup_394db3d7a229e9b5c9396dc40e4662c5)
+        ;
+
+        
+    
+    
+            circle_marker_a358223f483b3a99f3a8aba312872a6f.bindTooltip(
+                `<div>
+                     GM: 寒河江市総合福祉保健センター（ハートフルセンター）
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4a2481b2f17932147c77758234d884e3 = L.polyline(
+                [[38.383038, 140.27729], [38.382477, 140.277649]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_4a2481b2f17932147c77758234d884e3.bindTooltip(
+                `<div>
+                     69.7 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6223a8c81af63b1abfc791164c12fe06 = L.marker(
+                [38.3827575, 140.2774695],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_01c3b71e3d9fd90a105674f04e01b3d2 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e69.7 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_6223a8c81af63b1abfc791164c12fe06.setIcon(div_icon_01c3b71e3d9fd90a105674f04e01b3d2);
+            
+    
+            var poly_line_dd4496ab5a4303b303bb3f86afdab458 = L.polyline(
+                [[38.383038, 140.27729], [38.382477, 140.277649]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_dd4496ab5a4303b303bb3f86afdab458.bindTooltip(
+                `<div>
+                     69.7 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9b3a2e1d035b940f26693d3f69dfb606 = L.marker(
+                [38.3827575, 140.2774695],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_ed0bcba46cbd9641aae14990bd8e7dbb = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e69.7 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_9b3a2e1d035b940f26693d3f69dfb606.setIcon(div_icon_ed0bcba46cbd9641aae14990bd8e7dbb);
+            
+    
+            var poly_line_e639453bdd23b05686b4adbdcbcf04f3 = L.polyline(
+                [[38.383038, 140.27729], [38.382855956539224, 140.2772648431558]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_e639453bdd23b05686b4adbdcbcf04f3.bindTooltip(
+                `<div>
+                     20.3 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b7dae45b302b3dd65fd4d5fb3703ab89 = L.marker(
+                [38.382946978269615, 140.27727742157788],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_34dae2dc687011ec636f220226a4fac6 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e20.3 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_b7dae45b302b3dd65fd4d5fb3703ab89.setIcon(div_icon_34dae2dc687011ec636f220226a4fac6);
+            
+    
+            var poly_line_204a00bde30aae012a46bcff4e4932eb = L.polyline(
+                [[38.382477, 140.277649], [38.382477, 140.277649]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_204a00bde30aae012a46bcff4e4932eb.bindTooltip(
+                `<div>
+                     0.0 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_813674c0dcfa219632018a792b19e432 = L.marker(
+                [38.382477, 140.277649],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_2c4589fb031f486ce91bd77a80e86f03 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e0.0 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_813674c0dcfa219632018a792b19e432.setIcon(div_icon_2c4589fb031f486ce91bd77a80e86f03);
+            
+    
+            var poly_line_f9630700fc857a196bb6f79a7ebf0023 = L.polyline(
+                [[38.382477, 140.277649], [38.382855956539224, 140.2772648431558]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_f9630700fc857a196bb6f79a7ebf0023.bindTooltip(
+                `<div>
+                     53.8 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_cc8576b71635f072d78fe786eff6b3a5 = L.marker(
+                [38.38266647826961, 140.27745692157788],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_5677d1593ab7a4f44796a9b47633369f = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e53.8 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_cc8576b71635f072d78fe786eff6b3a5.setIcon(div_icon_5677d1593ab7a4f44796a9b47633369f);
+            
+    
+            var poly_line_fd44893338a1b101a95deb24da8cd260 = L.polyline(
+                [[38.382477, 140.277649], [38.382855956539224, 140.2772648431558]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_fd44893338a1b101a95deb24da8cd260.bindTooltip(
+                `<div>
+                     53.8 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_69fc3853f86624641f7801e57cb254b1 = L.marker(
+                [38.38266647826961, 140.27745692157788],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_b8c9c727a996217778c0f1b68370f9ad = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e53.8 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_69fc3853f86624641f7801e57cb254b1.setIcon(div_icon_b8c9c727a996217778c0f1b68370f9ad);
+            
+    
+            var circle_marker_69394a22652affed4e2af99eec106d48 = L.circleMarker(
+                [38.376462, 140.27609],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_43f7b9892b9cc39355685b24621eaf52 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3d3ce409d2eaae12e8246d9dd05db700 = $(`<div id="html_3d3ce409d2eaae12e8246d9dd05db700" style="width: 100.0%; height: 100.0%;"><b>寒河江市中心市街地活性化センター（フローラ･ＳＡＧＡＥ）</b><br>山形県寒河江市本町２－８－３<br><b>OD（オープンデータ）</b><br>38.376462, 140.276090</div>`)[0];
+                popup_43f7b9892b9cc39355685b24621eaf52.setContent(html_3d3ce409d2eaae12e8246d9dd05db700);
+            
+        
+
+        circle_marker_69394a22652affed4e2af99eec106d48.bindPopup(popup_43f7b9892b9cc39355685b24621eaf52)
+        ;
+
+        
+    
+    
+            circle_marker_69394a22652affed4e2af99eec106d48.bindTooltip(
+                `<div>
+                     OD: 寒河江市中心市街地活性化センター（フローラ･ＳＡＧＡＥ）
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2eefd75fc55cefa528516f5dd5ca69b9 = L.circleMarker(
+                [38.376022, 140.276062],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_7284815e5a6414317077f72689c8d903 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_33d5cb42304d44b919cdbf76f08cc2d1 = $(`<div id="html_33d5cb42304d44b919cdbf76f08cc2d1" style="width: 100.0%; height: 100.0%;"><b>寒河江市中心市街地活性化センター（フローラ･ＳＡＧＡＥ）</b><br>山形県寒河江市本町２－８－３<br><b>GSI（国土地理院）</b><br>38.376022, 140.276062</div>`)[0];
+                popup_7284815e5a6414317077f72689c8d903.setContent(html_33d5cb42304d44b919cdbf76f08cc2d1);
+            
+        
+
+        circle_marker_2eefd75fc55cefa528516f5dd5ca69b9.bindPopup(popup_7284815e5a6414317077f72689c8d903)
+        ;
+
+        
+    
+    
+            circle_marker_2eefd75fc55cefa528516f5dd5ca69b9.bindTooltip(
+                `<div>
+                     GSI: 寒河江市中心市街地活性化センター（フローラ･ＳＡＧＡＥ）
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be18d02449fd5a004c31a663bc39e9e7 = L.circleMarker(
+                [38.376022, 140.276062],
+                {"bubblingMouseEvents": true, "color": "#9467bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9467bd", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_47353a666f37049ea40fb66e3744a597 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_212512b2017ff63af9a6d7be74f5d810 = $(`<div id="html_212512b2017ff63af9a6d7be74f5d810" style="width: 100.0%; height: 100.0%;"><b>寒河江市中心市街地活性化センター（フローラ･ＳＡＧＡＥ）</b><br>山形県寒河江市本町２－８－３<br><b>CSIS（東大空間情報科学研究センター）</b><br>38.376022, 140.276062</div>`)[0];
+                popup_47353a666f37049ea40fb66e3744a597.setContent(html_212512b2017ff63af9a6d7be74f5d810);
+            
+        
+
+        circle_marker_be18d02449fd5a004c31a663bc39e9e7.bindPopup(popup_47353a666f37049ea40fb66e3744a597)
+        ;
+
+        
+    
+    
+            circle_marker_be18d02449fd5a004c31a663bc39e9e7.bindTooltip(
+                `<div>
+                     CSIS: 寒河江市中心市街地活性化センター（フローラ･ＳＡＧＡＥ）
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0fc96a02f724eee1fbe24aa76a96955d = L.circleMarker(
+                [38.37635351736486, 140.2759823513035],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+        var popup_0769d7452c751b06eead797bb5847154 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_43bb8c357f94a8f0f8125d0534b12b99 = $(`<div id="html_43bb8c357f94a8f0f8125d0534b12b99" style="width: 100.0%; height: 100.0%;"><b>寒河江市中心市街地活性化センター（フローラ･ＳＡＧＡＥ）</b><br>山形県寒河江市本町２－８－３<br><b>GM（Google Maps）</b><br>38.376354, 140.275982</div>`)[0];
+                popup_0769d7452c751b06eead797bb5847154.setContent(html_43bb8c357f94a8f0f8125d0534b12b99);
+            
+        
+
+        circle_marker_0fc96a02f724eee1fbe24aa76a96955d.bindPopup(popup_0769d7452c751b06eead797bb5847154)
+        ;
+
+        
+    
+    
+            circle_marker_0fc96a02f724eee1fbe24aa76a96955d.bindTooltip(
+                `<div>
+                     GM: 寒河江市中心市街地活性化センター（フローラ･ＳＡＧＡＥ）
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_270040cea194d42dd5e17fb144f1b0f4 = L.polyline(
+                [[38.376462, 140.27609], [38.376022, 140.276062]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_270040cea194d42dd5e17fb144f1b0f4.bindTooltip(
+                `<div>
+                     48.9 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_93d24c9ca6bf1d6e481acb7c508c4ded = L.marker(
+                [38.376242, 140.276076],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_e53fa235d0190ab40508161a397b42c6 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e48.9 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_93d24c9ca6bf1d6e481acb7c508c4ded.setIcon(div_icon_e53fa235d0190ab40508161a397b42c6);
+            
+    
+            var poly_line_64f3e2d8dbbdad649f74b1754611fb2f = L.polyline(
+                [[38.376462, 140.27609], [38.376022, 140.276062]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_64f3e2d8dbbdad649f74b1754611fb2f.bindTooltip(
+                `<div>
+                     48.9 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6b67a1542b86b70b1e42cc545966fe9a = L.marker(
+                [38.376242, 140.276076],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_83c503a219c5b672384baf7b35977eb0 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e48.9 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_6b67a1542b86b70b1e42cc545966fe9a.setIcon(div_icon_83c503a219c5b672384baf7b35977eb0);
+            
+    
+            var poly_line_1a8e2fbd286067b3d776e07c706ebbc1 = L.polyline(
+                [[38.376462, 140.27609], [38.37635351736486, 140.2759823513035]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_1a8e2fbd286067b3d776e07c706ebbc1.bindTooltip(
+                `<div>
+                     15.3 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f746ecaca3a0072274d44e327c57977e = L.marker(
+                [38.37640775868243, 140.27603617565177],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_28f9e12f38a1edfd203a5d370ea220e3 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e15.3 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_f746ecaca3a0072274d44e327c57977e.setIcon(div_icon_28f9e12f38a1edfd203a5d370ea220e3);
+            
+    
+            var poly_line_976ce7ce0fd6363e6207358373a6701c = L.polyline(
+                [[38.376022, 140.276062], [38.376022, 140.276062]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_976ce7ce0fd6363e6207358373a6701c.bindTooltip(
+                `<div>
+                     0.0 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7f92b52b0c1ed201c02e9263cd9fde1a = L.marker(
+                [38.376022, 140.276062],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_fb4387e8b09a0e701bcb3fa087542efd = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e0.0 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_7f92b52b0c1ed201c02e9263cd9fde1a.setIcon(div_icon_fb4387e8b09a0e701bcb3fa087542efd);
+            
+    
+            var poly_line_288097104590d8a004a48714e9bc8eb4 = L.polyline(
+                [[38.376022, 140.276062], [38.37635351736486, 140.2759823513035]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_288097104590d8a004a48714e9bc8eb4.bindTooltip(
+                `<div>
+                     37.5 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_8ade062ad413f6bb4bb495207d229a3c = L.marker(
+                [38.376187758682434, 140.27602217565175],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_04af157cf81545aef4d9ec052a077b4d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e37.5 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_8ade062ad413f6bb4bb495207d229a3c.setIcon(div_icon_04af157cf81545aef4d9ec052a077b4d);
+            
+    
+            var poly_line_115426390aa34669d7927c06ffaaf60c = L.polyline(
+                [[38.376022, 140.276062], [38.37635351736486, 140.2759823513035]],
+                {"bubblingMouseEvents": true, "color": "#7f7f7f", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#7f7f7f", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            poly_line_115426390aa34669d7927c06ffaaf60c.bindTooltip(
+                `<div>
+                     37.5 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9086f3ff68bd9660f97fe1bb0f8a16fc = L.marker(
+                [38.376187758682434, 140.27602217565175],
+                {
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+        
+    
+            var div_icon_0bfb3ec4888884a9b4791c97edcf0c50 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:#222;background:rgba(255,255,255,0.85);padding:1px 4px;border-radius:3px;border:1px solid #7f7f7f;text-align:center;\"\u003e37.5 m\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [40, 10],
+  "className": "empty",
+});
+        
+    
+                marker_9086f3ff68bd9660f97fe1bb0f8a16fc.setIcon(div_icon_0bfb3ec4888884a9b4791c97edcf0c50);
+            
+    
+            var layer_control_27687c674364ea1d11c564f9cd79f61e_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_2d48e8cc0f6ae8f268127284904f878c,
+                    "\u5730\u7406\u9662\u5730\u56f3" : tile_layer_b6a5df8933ee3fd7bb0243f303ee818e,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_27687c674364ea1d11c564f9cd79f61e = L.control.layers(
+                layer_control_27687c674364ea1d11c564f9cd79f61e_layers.base_layers,
+                layer_control_27687c674364ea1d11c564f9cd79f61e_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_3bc822b3fac02445b1c9b195e3e7ca61);
+
+        
+</script>
+</html>
